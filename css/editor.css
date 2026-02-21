@@ -1,0 +1,27 @@
+#editorjs {
+  padding: 10px;
+  background-color: #fff;
+  width: 100%;
+  height: calc(100% - 50px);
+  max-height: calc(100% - 50px);
+  overflow-y: auto;
+  margin: 0 auto;
+}
+
+form{
+  height: 100%;
+  width: 100%;
+}
+
+main {
+  padding-left: 50px;
+  width: 100%;
+  height: 100%;
+}
+
+#txtNome{
+  border: 0 none;
+  outline: 0 none;
+  font-size: large;
+  font-weight: bold;
+}

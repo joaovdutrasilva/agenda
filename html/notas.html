@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas Notas</title>
+    <link rel="stylesheet" href="../css/notas.css">
+</head>
+
+<body>
+    <div class="agrupa-tudo">
+        <!-- Menu Lateral -->
+        <aside class="sidebar">
+            <div class="account-info">
+                <div class="account-avatar"></div>
+                <span>Usuario</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">Pesquisar</a></li>
+                    <li><a href="config.html">Configurações</a></li>
+                    <li><a href="notas.html">Minhas notas</a></li>
+                    <li><a href="../php/calendar.php">Calendário</a></li>
+                    <li><a href="#">Lixeira</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Área Principal -->
+        <main>
+            <h1>Minhas notas</h1>
+            <div class="notes-grid" id="notes-grid">
+                <div class="note add-note" onclick="window.location.href='novaNota.html'">
+                    <span class="plus-sign">+</span>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+        // Função para carregar notas via AJAX
+        async function carregarNotas() {
+            try {
+                const response = await fetch('../php/listarNotas.php');
+                const notas = await response.json();
+
+                const notesGrid = document.getElementById('notes-grid');
+                notas.forEach(nota => {
+                    const form = document.createElement('form');
+                    form.action = '../php/abrirNota.php';
+                    form.method = 'POST';
+
+                    const inputNome = document.createElement('input');
+                    inputNome.name = 'nome';
+                    inputNome.value = nota.nome;
+
+                    const inputId = document.createElement('input');
+                    inputId.name = 'id';
+                    inputId.value = nota.id;
+
+                    const inputTexto = document.createElement('input');
+                    inputTexto.name = 'texto';
+                    inputTexto.value = nota.texto;
+
+                    // Adicionando os inputs ao formulário
+                    form.appendChild(inputNome);
+                    form.appendChild(inputId);
+                    form.appendChild(inputTexto);
+                    form.hidden = true;
+
+                    const div = document.createElement('div');
+                    div.classList.add('note');
+                    div.appendChild(form);
+                    div.addEventListener('click', function () {
+                        form.submit();
+                    });
+
+                    const container = document.createElement('div');
+                    container.classList.add('note-container');
+                    container.appendChild(div);
+
+                    const heading = document.createElement('h4');
+                    heading.textContent = nota.nome;
+                    heading.addEventListener('click', function () {
+                        form.submit();
+                    });
+
+                    const btn = document.createElement('div');
+                    btn.addEventListener('click', function () {
+                        const confirmacao = window.confirm("Tem certeza de que deseja apagar esta nota?");
+
+                        if (confirmacao) {
+                            fetch("../php/apagarNota.php?idNota=" + inputId.value);
+                        }
+                    });
+
+                    const img = document.createElement('img');
+                    img.src = '../lixeira.png';
+                    img.alt = 'Apagar nota';
+                    img.setAttribute("width", "16");
+                    img.setAttribute("height", "16");
+                    btn.appendChild(img);
+
+                    const info = document.createElement('div');
+                    info.classList.add('info-note');
+                    info.appendChild(heading);
+                    info.appendChild(btn);
+
+                    container.appendChild(info);
+
+                    // Adiciona o formulário ao container
+                    notesGrid.appendChild(container);
+
+                });
+            } catch (error) {
+                console.error('Erro ao carregar notas:', error);
+            }
+        }
+
+        // Carregar as notas ao carregar a página
+        document.addEventListener('DOMContentLoaded', carregarNotas);
+    </script>
+</body>
+
+</html>

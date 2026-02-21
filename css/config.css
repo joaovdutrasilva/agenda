@@ -1,0 +1,113 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #1e1e1e;
+    color: #f5f5f5;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: linear-gradient(to right, #006e7f, #03e4d8);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.account-info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.account-avatar {
+    width: 40px;
+    height: 40px;
+    background-color: #ccc;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.account-info h2 {
+    font-size: 1.2rem;
+}
+
+.account-info p {
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+.sidebar nav ul {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.sidebar nav ul li {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: #bbb;
+    cursor: pointer;
+}
+
+.sidebar nav ul .upgrade {
+    color: #3498db;
+}
+
+.content {
+    flex: 1;
+    padding: 20px;
+    background-color: #ffffff;
+    color: #141414;
+}
+
+h1 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: #141414;
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+h2 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.initials {
+    background-color: #3b3b3b;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: bold;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+input[type="text"] {
+    background-color: #3b3b3b;
+    border: none;
+    color: #f5f5f5;
+    padding: 5px;
+    border-radius: 5px;
+    margin-top: 5px;
+}

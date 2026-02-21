@@ -1,0 +1,85 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #006e7f, #50aebd); /* Ajustado para cores mais próximas da nova imagem */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.login-box {
+    background-color: white;
+    border-radius: 15px; /* Ajustando para bordas mais suaves */
+    padding: 40px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 320px;
+}
+
+h1 {
+    margin-bottom: 30px;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-bottom: 5px;
+    text-align: left;
+    font-size: 14px;
+}
+
+input {
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+button {
+    padding: 10px;
+    background: linear-gradient(to right, #006e7f, #06a59d);
+    color: white;
+    border: none;
+    border-radius: 25px; /* Botão com bordas arredondadas */
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: linear-gradient(to right, #005d6e, #00a76a);
+}
+
+.forgot-password {
+    font-size: 14px;
+    color: #006e7f;
+    margin-bottom: 20px;
+    text-decoration: none;
+}
+
+.signup {
+    font-size: 14px;
+}
+
+.signup a {
+    color: #006e7f;
+    text-decoration: none;
+}

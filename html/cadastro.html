@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+
+    <div class="container">
+        <img src="../stratifyImg.png" alt="500px">
+    </div>
+
+    <div class="container">
+        <div class="login-box">
+            <h1>Stratify</h1>
+            <form action="../php/cadastro.php" method="POST">
+                <label for="nome">Nome</label>
+                <input type="text" name="txtNome" placeholder="Nome">
+
+                <label for="email">Email</label>
+                <input type="email" name="txtEmail" placeholder="Email">
+
+                <label for="senha">Senha</label>
+                <input type="password" name="txtSenha" placeholder="Senha">
+
+                <label for="senha">Confirme a senha</label>
+                <input type="password" name="txtConfirmaSenha" placeholder="Senha">
+                
+                <button type="submit">Cadastrar</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
